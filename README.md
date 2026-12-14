@@ -1,3 +1,4 @@
+![SafeDriveAI Banner](SafeDriveAI/assets/safedriveai-banner.png)
 🌐 **Live Demo:** https://safedriveaii.vercel.app
 
 🚀 **AI-Powered Driver Drowsiness Detection & Safety Monitoring System**
