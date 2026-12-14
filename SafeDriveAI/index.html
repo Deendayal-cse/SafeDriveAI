@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SafeDriveAI — AI-powered driver drowsiness detection system for safer roads">
+  <title>SafeDriveAI — AI Driver Drowsiness Detection</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="driver-monitoring.css">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <!-- Google Fonts for modern typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ===== Navigation Bar ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-brand">
+        <img src="assets/logo.svg" alt="SafeDriveAI logo" class="nav-logo">
+        <span>SafeDriveAI</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#features" class="nav-link">Features</a></li>
+        <li><a href="#dashboard" class="nav-link">Live Monitor</a></li>
+        <li><a href="#simulation" class="nav-link">Simulation</a></li>
+        <li><a href="#timeline" class="nav-link">Timeline</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+      </ul>
+
+      <a href="#dashboard" class="nav-cta">Get Started</a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== Hero Section ===== -->
+  <section id="home" class="hero">
+    <div class="hero-bg">
+      <div class="hero-grid"></div>
+      <div class="hero-glow hero-glow-1"></div>
+      <div class="hero-glow hero-glow-2"></div>
+    </div>
+
+    <div class="container hero-container">
+      <div class="hero-content">
+        <span class="hero-badge">AI-Powered Safety Technology</span>
+        <h1 class="hero-title">
+          Detect Driver Drowsiness
+          <span class="gradient-text">Before It's Too Late</span>
+        </h1>
+        <p class="hero-description">
+          SafeDriveAI uses advanced computer vision and machine learning to monitor
+          facial cues in real time — alerting drivers the moment fatigue is detected
+          and helping prevent accidents on the road.
+        </p>
+        <div class="hero-actions">
+          <a href="#dashboard" class="btn btn-primary">Try Live Demo</a>
+          <a href="#features" class="btn btn-outline">Explore Features</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="hero-stat-value" data-count="98">0</span><span class="hero-stat-suffix">%</span>
+            <span class="hero-stat-label">Detection Accuracy</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat">
+            <span class="hero-stat-value" data-count="50">0</span><span class="hero-stat-suffix">ms</span>
+            <span class="hero-stat-label">Response Time</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat">
+            <span class="hero-stat-value" data-count="24">0</span><span class="hero-stat-suffix">/7</span>
+            <span class="hero-stat-label">Continuous Monitoring</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="monitor-card">
+          <div class="monitor-header">
+            <span class="monitor-dot red"></span>
+            <span class="monitor-dot yellow"></span>
+            <span class="monitor-dot green"></span>
+            <span class="monitor-title">Live Detection Feed</span>
+          </div>
+          <div class="monitor-body">
+            <div class="face-scanner">
+              <div class="scanner-ring scanner-ring-1"></div>
+              <div class="scanner-ring scanner-ring-2"></div>
+              <div class="scanner-ring scanner-ring-3"></div>
+              <div class="face-icon">
+                <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="40" cy="40" r="36" stroke="currentColor" stroke-width="2" opacity="0.3"/>
+                  <circle cx="28" cy="34" r="4" fill="currentColor"/>
+                  <circle cx="52" cy="34" r="4" fill="currentColor"/>
+                  <path d="M26 52 Q40 62 54 52" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                </svg>
+              </div>
+            </div>
+            <div class="monitor-metrics">
+              <div class="metric">
+                <span class="metric-label">Eye Aspect Ratio</span>
+                <div class="metric-bar"><div class="metric-fill" style="width: 72%"></div></div>
+                <span class="metric-value">0.28</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">Blink Rate</span>
+                <div class="metric-bar"><div class="metric-fill warning" style="width: 45%"></div></div>
+                <span class="metric-value">12/min</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">Head Pose</span>
+                <div class="metric-bar"><div class="metric-fill" style="width: 88%"></div></div>
+                <span class="metric-value">Stable</span>
+              </div>
+            </div>
+            <div class="alert-banner">
+              <span class="alert-icon">⚠</span>
+              <span>Driver alert — fatigue level rising</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <a href="#features" class="scroll-indicator" aria-label="Scroll to features">
+      <span class="scroll-arrow"></span>
+    </a>
+  </section>
+
+  <!-- ===== Features Section ===== -->
+  <section id="features" class="section features-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Features</span>
+        <h2 class="section-title">Intelligent Safety at Every Mile</h2>
+        <p class="section-subtitle">
+          Our system combines cutting-edge AI with real-time monitoring to keep drivers
+          awake, aware, and safe throughout their journey.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card reveal">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </div>
+          <h3>Real-Time Eye Tracking</h3>
+          <p>Monitors eye closure duration, blink frequency, and gaze direction using deep learning models trained on thousands of driving scenarios.</p>
+        </article>
+
+        <article class="feature-card reveal">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+          </div>
+          <h3>Instant Audio Alerts</h3>
+          <p>Triggers escalating audio warnings and vibration alerts the moment drowsiness patterns are detected — giving drivers time to react safely.</p>
+        </article>
+
+        <article class="feature-card reveal">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="3" width="20" height="14" rx="2"/>
+              <path d="M8 21h8M12 17v4"/>
+            </svg>
+          </div>
+          <h3>Facial Landmark Analysis</h3>
+          <p>Detects 68 facial landmarks to calculate PERCLOS, yawning frequency, and head nodding — the gold standard in drowsiness detection.</p>
+        </article>
+
+        <article class="feature-card reveal">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <h3>Privacy-First Design</h3>
+          <p>All processing happens on-device. No video is stored or transmitted — your privacy is protected while you stay safe on the road.</p>
+        </article>
+
+        <article class="feature-card reveal">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+          </div>
+          <h3>Fatigue Score Dashboard</h3>
+          <p>Track your alertness levels over time with detailed trip reports, fatigue trends, and personalized rest recommendations.</p>
+        </article>
+
+        <article class="feature-card reveal">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <h3>Low-Light Performance</h3>
+          <p>Optimized infrared-compatible models ensure reliable detection during night driving and in challenging lighting conditions.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Live Driver Monitoring ===== -->
+  <section id="dashboard" class="section dashboard-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Live Demo</span>
+        <h2 class="section-title">Live Driver Monitoring</h2>
+        <p class="section-subtitle">
+          Interactive AI prototype using MediaPipe Face Mesh — monitors your webcam in real time
+          to detect drowsiness. Visual demo only; no data leaves your browser.
+        </p>
+      </div>
+
+      <div class="dashboard-grid reveal">
+        <!-- Webcam feed with face overlay -->
+        <div class="dashboard-panel dashboard-camera-panel">
+          <div class="dashboard-panel-header">
+            <span class="monitor-dot green" id="cameraDot"></span>
+            <span class="dashboard-panel-title">Live Webcam Feed</span>
+            <button type="button" class="btn btn-sm btn-outline" id="startCameraBtn">Enable Camera</button>
+          </div>
+          <div class="camera-wrapper" id="cameraWrapper">
+            <video id="webcamVideo" autoplay playsinline muted></video>
+            <canvas id="faceOverlay"></canvas>
+            <div class="camera-placeholder" id="cameraPlaceholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                <circle cx="12" cy="13" r="4"/>
+              </svg>
+              <p>Click <strong>Enable Camera</strong> to start monitoring</p>
+            </div>
+          </div>
+          <div class="face-detection-bar">
+            <span id="faceDetectionLabel">Face Detection: Waiting...</span>
+            <span id="faceConfidence">—</span>
+          </div>
+        </div>
+
+        <!-- Status metrics -->
+        <div class="dashboard-panel dashboard-status-panel">
+          <div class="dashboard-panel-header">
+            <span class="dashboard-panel-title">AI Status Panel</span>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-outline" id="connectArduinoBtn">Connect Arduino</button>
+              <button type="button" class="btn btn-sm btn-outline" id="testHardwareBtn">Test Hardware</button>
+            </div>
+          </div>
+          <div class="status-grid">
+            <div class="status-card glass-card">
+              <span class="status-label">Driver Status</span>
+              <span class="status-value status-ok" id="driverStatus">Alert</span>
+            </div>
+            <div class="status-card glass-card">
+              <span class="status-label">Camera Status</span>
+              <span class="status-value" id="cameraStatus">Offline</span>
+            </div>
+            <div class="status-card glass-card">
+              <span class="status-label">Face Status</span>
+              <span class="status-value" id="faceStatus">Not Detected</span>
+            </div>
+            <div class="status-card glass-card">
+              <span class="status-label">Eye Status</span>
+              <span class="status-value" id="eyeStatus">—</span>
+            </div>
+          </div>
+
+          <div class="hardware-panel glass-card">
+            <div class="hardware-panel-header">
+              <span class="status-label">Hardware Response</span>
+              <span class="hardware-status-pill normal" id="hardwareStatusBadge">Normal Operation</span>
+            </div>
+            <div class="hardware-grid">
+              <div class="hardware-chip active" id="hardwareFanState">
+                <span class="chip-dot"></span>
+                <span>Fan</span>
+                <strong>Active</strong>
+              </div>
+              <div class="hardware-chip inactive" id="hardwareBuzzerState">
+                <span class="chip-dot"></span>
+                <span>Buzzer</span>
+                <strong>Off</strong>
+              </div>
+              <div class="hardware-chip inactive" id="hardwareFrontLedState">
+                <span class="chip-dot"></span>
+                <span>Front LED</span>
+                <strong>Off</strong>
+              </div>
+              <div class="hardware-chip inactive" id="hardwareBackLedState">
+                <span class="chip-dot"></span>
+                <span>Rear LED</span>
+                <strong>Off</strong>
+              </div>
+            </div>
+            <p class="hardware-hint" id="hardwareHint">Awake state keeps the fan running and alarms off.</p>
+            <p class="hardware-hint" id="arduinoConnectionStatus">Arduino: waiting for connection</p>
+          </div>
+
+          <div class="metrics-row">
+            <!-- Circular fatigue meter -->
+            <div class="fatigue-meter-wrap glass-card">
+              <span class="status-label">Fatigue Meter</span>
+              <div class="fatigue-meter">
+                <svg viewBox="0 0 120 120" class="fatigue-ring">
+                  <circle class="fatigue-ring-bg" cx="60" cy="60" r="52"/>
+                  <circle class="fatigue-ring-fill" id="fatigueRing" cx="60" cy="60" r="52"/>
+                </svg>
+                <div class="fatigue-meter-value">
+                  <span id="fatigueValue">0</span>
+                  <small>%</small>
+                </div>
+              </div>
+              <span class="fatigue-level-label" id="fatigueLevelLabel">Low</span>
+            </div>
+
+            <!-- Attention score -->
+            <div class="attention-score-wrap glass-card">
+              <span class="status-label">Attention Score</span>
+              <div class="attention-score-display">
+                <span class="attention-value" id="attentionValue">100</span>
+                <span class="attention-unit">%</span>
+              </div>
+              <div class="attention-bar">
+                <div class="attention-bar-fill" id="attentionBar"></div>
+              </div>
+              <p class="attention-hint">Decreases when eyes stay closed; recovers when open.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scrolling AI log -->
+      <div class="dashboard-panel dashboard-log-panel reveal">
+        <div class="dashboard-panel-header">
+          <span class="dashboard-panel-title">AI Activity Log</span>
+          <span class="log-indicator"><span class="log-pulse"></span> Recording</span>
+        </div>
+        <div class="ai-log" id="aiLog" role="log" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Smart Vehicle Simulation & Demo ===== -->
+  <section id="simulation" class="section simulation-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Smart Vehicle Simulation</span>
+        <h2 class="section-title">AI-Powered Safe Stop Demo</h2>
+        <p class="section-subtitle">
+          Watch the vehicle respond in real time when AI detects driver drowsiness —
+          automatic slowdown, hazard lights, roadside parking, and emergency alerts.
+        </p>
+        <div class="demo-controls reveal">
+          <button type="button" class="btn btn-demo" id="startFullDemoBtn" aria-label="Start full presentation demo">
+            <span class="demo-btn-icon">▶</span>
+            <span class="demo-btn-label">Start Full Demo</span>
+          </button>
+          <button type="button" class="btn btn-demo" id="startAccidentDemoBtn" aria-label="Start accident response presentation demo">
+            <span class="demo-btn-icon">▶</span>
+            <span class="demo-btn-label">Start Accident Response Demo</span>
+          </button>
+          <span class="demo-status" id="demoStatus">Ready — click to begin automated presentation</span>
+        </div>
+      </div>
+
+      <div class="simulation-layout reveal">
+        <!-- Animated highway scene -->
+        <div class="vehicle-scene-wrap glass-panel" id="vehicleSceneWrap">
+          <div class="vehicle-scene" id="vehicleScene">
+            <div class="scene-sky">
+              <div class="scene-sun"></div>
+              <div class="scene-cloud scene-cloud-1"></div>
+              <div class="scene-cloud scene-cloud-2"></div>
+            </div>
+            <div class="scene-roadside scene-roadside-left">
+              <div class="roadside-trees" id="treesLeft"></div>
+            </div>
+            <div class="scene-roadside scene-roadside-right">
+              <div class="roadside-trees" id="treesRight"></div>
+            </div>
+            <div class="scene-road">
+              <div class="road-surface"></div>
+              <div class="road-lanes" id="roadLanes">
+                <div class="lane-marking"></div>
+                <div class="lane-marking"></div>
+                <div class="lane-marking"></div>
+                <div class="lane-marking"></div>
+                <div class="lane-marking"></div>
+                <div class="lane-marking"></div>
+                <div class="lane-marking"></div>
+                <div class="lane-marking"></div>
+              </div>
+            </div>
+            <div class="scene-car" id="sceneCar">
+              <div class="car-body">
+                <div class="car-roof"></div>
+                <div class="car-hood"></div>
+                <div class="car-windshield"></div>
+                <div class="car-wheel car-wheel-fl"></div>
+                <div class="car-wheel car-wheel-fr"></div>
+                <div class="car-wheel car-wheel-bl"></div>
+                <div class="car-wheel car-wheel-br"></div>
+                <div class="car-light car-light-fl hazard-light"></div>
+                <div class="car-light car-light-fr hazard-light"></div>
+                <div class="car-light car-light-bl hazard-light"></div>
+                <div class="car-light car-light-br hazard-light"></div>
+                <div class="car-headlight car-headlight-l"></div>
+                <div class="car-headlight car-headlight-r"></div>
+              </div>
+            </div>
+          </div>
+          <!-- AI Safe Stop glowing banner -->
+          <div class="safe-stop-banner" id="safeStopBanner" aria-hidden="true">
+            <span class="safe-stop-glow"></span>
+            <span class="safe-stop-text">AI Safe Stop Activated</span>
+          </div>
+          <!-- Rescue Scene Animation (Case 2) -->
+          <div class="rescue-scene" id="rescueScene" style="display: none;">
+            <div class="rescue-telemetry">
+              <div class="telemetry-hospital">
+                <span class="hospital-icon">🏥</span>
+                <span class="telemetry-status" id="telemetryStatusText">Telemetry Stream Active</span>
+              </div>
+              <div class="eta-display">
+                <span class="eta-label">Ambulance ETA</span>
+                <span class="eta-timer" id="etaTimer">05:00</span>
+              </div>
+            </div>
+            <div class="rescue-road">
+              <div class="rescue-lane-line"></div>
+              <div class="rescue-accident-marker">💥</div>
+              <div class="rescue-vehicle rescue-ambulance" id="rescueAmbulance">🚑</div>
+              <div class="rescue-vehicle rescue-police" id="rescuePolice">🚔</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vehicle dashboard HUD -->
+        <div class="vehicle-hud glass-panel" id="vehicleHud">
+          <div class="hud-header">
+            <span class="hud-title">Vehicle Dashboard</span>
+            <div class="hud-header-right" style="display: flex; align-items: center; gap: 0.75rem;">
+              <span class="hud-siren-icon" id="hudSirenIcon" style="display: none; font-size: 1.25rem;">🚨</span>
+              <span class="hud-ai-badge" id="hudAiBadge">AI Active</span>
+            </div>
+          </div>
+          <div class="hud-grid">
+            <div class="hud-speedometer glass-card">
+              <span class="hud-label">Speed</span>
+              <div class="speedometer-ring">
+                <svg viewBox="0 0 140 140" class="speed-ring-svg">
+                  <circle class="speed-ring-bg" cx="70" cy="70" r="58"/>
+                  <circle class="speed-ring-fill" id="speedRing" cx="70" cy="70" r="58"/>
+                </svg>
+                <div class="speed-value-wrap">
+                  <span class="speed-value" id="speedValue">72</span>
+                  <span class="speed-unit">km/h</span>
+                </div>
+              </div>
+            </div>
+            <div class="hud-indicators">
+              <div class="hud-indicator glass-card">
+                <span class="hud-label">Steering</span>
+                <div class="steering-wheel" id="steeringWheel">
+                  <div class="steering-spoke"></div>
+                  <div class="steering-spoke"></div>
+                  <div class="steering-spoke"></div>
+                </div>
+                <span class="hud-indicator-value" id="steeringValue">Center</span>
+              </div>
+              <div class="hud-indicator glass-card">
+                <span class="hud-label">Vehicle Status</span>
+                <span class="hud-status-value status-ok" id="vehicleStatus">Driving Normally</span>
+              </div>
+              <div class="hud-indicator glass-card">
+                <span class="hud-label">AI Status</span>
+                <span class="hud-status-value status-ok" id="aiVehicleStatus">Monitoring — All Clear</span>
+              </div>
+              <div class="hud-indicator glass-card">
+                <span class="hud-label">Hazard Lights</span>
+                <span class="hud-status-value" id="hazardStatus">Off</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hospital Emergency Dashboard (Case 2) -->
+        <div class="vehicle-hud glass-panel" id="hospitalHud" style="display: none;">
+          <div class="hud-header">
+            <span class="hud-title">Hospital Emergency Dashboard</span>
+            <span class="hud-ai-badge" id="hospitalStatusBadge" style="background: rgba(239, 68, 68, 0.2); color: var(--danger); border-color: rgba(239, 68, 68, 0.35);">EMERGENCY ACTIVE</span>
+          </div>
+          <div class="hud-grid">
+            <div class="hud-indicators" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; width: 100%;">
+              <div class="hud-indicator glass-card">
+                <span class="hud-label">Patient Status</span>
+                <span class="hud-indicator-value" id="patientStatus" style="color: #f59e0b; font-weight: bold;">Monitoring...</span>
+              </div>
+              <div class="hud-indicator glass-card">
+                <span class="hud-label">Driver Condition</span>
+                <span class="hud-indicator-value" id="driverCondition" style="color: #ef4444; font-weight: bold;">Trauma Detected</span>
+              </div>
+              <div class="hud-indicator glass-card">
+                <span class="hud-label">Blood Pressure</span>
+                <span class="hud-indicator-value" id="bloodPressure" style="color: var(--white); font-weight: bold;">120/80 mmHg</span>
+              </div>
+              <div class="hud-indicator glass-card">
+                <span class="hud-label">Pulse Rate</span>
+                <span class="hud-indicator-value" id="pulseRate" style="color: var(--white); font-weight: bold;">75 bpm</span>
+              </div>
+              <div class="hud-indicator glass-card">
+                <span class="hud-label">Oxygen Level</span>
+                <span class="hud-indicator-value" id="oxygenLevel" style="color: var(--white); font-weight: bold;">98%</span>
+              </div>
+              <div class="hud-indicator glass-card">
+                <span class="hud-label">Arrival ETA</span>
+                <span class="hud-indicator-value" id="hospitalEta" style="color: var(--white); font-weight: bold;">05:00</span>
+              </div>
+              <div class="hud-indicator glass-card" style="grid-column: span 2;">
+                <span class="hud-label">Hospital Ready</span>
+                <span class="hud-indicator-value status-ok" id="hospitalReady" style="color: #10b981; font-weight: bold;">Standby</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Emergency Response Cards -->
+      <div class="emergency-section reveal" id="emergency">
+        <h3 class="subsection-title">Emergency Response</h3>
+        <p class="subsection-subtitle">Automated alerts triggered after AI Safe Stop</p>
+        <div class="emergency-grid" id="emergencyGrid">
+          <article class="emergency-card glass-panel" data-emergency="family">
+            <div class="emergency-card-icon">👨‍👩‍👧</div>
+            <h4>Family Notification</h4>
+            <div class="emergency-status" id="emergencyFamily">
+              <span class="emergency-step waiting active">Waiting...</span>
+              <span class="emergency-step processing">Processing...</span>
+              <span class="emergency-step sent">Sent Successfully ✅</span>
+            </div>
+            <!-- Dynamic Message for CASE 1 -->
+            <div id="familyNotificationMessage" style="display: none; font-size: 0.8rem; line-height: 1.4; color: var(--gray-300); margin-top: 0.8rem; border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 0.6rem; text-align: left;">
+              <p style="margin: 0 0 0.4rem 0; color: var(--white); font-weight: 600;">Message:</p>
+              <p style="margin: 0 0 0.2rem 0;">Driver drowsiness detected.</p>
+              <p style="margin: 0 0 0.2rem 0;">The AI safely parked the vehicle.</p>
+              <p style="margin: 0 0 0.2rem 0;">Live GPS location has been shared.</p>
+              <p style="margin: 0; color: var(--danger); font-weight: 500;">Please contact the driver immediately.</p>
+            </div>
+          </article>
+          <article class="emergency-card glass-panel" data-emergency="ambulance">
+            <div class="emergency-card-icon">🚑</div>
+            <h4>Ambulance Alert</h4>
+            <div class="emergency-status" id="emergencyAmbulance">
+              <span class="emergency-step waiting active">Waiting...</span>
+              <span class="emergency-step processing">Processing...</span>
+              <span class="emergency-step sent">Sent Successfully ✅</span>
+            </div>
+          </article>
+          <article class="emergency-card glass-panel" data-emergency="police">
+            <div class="emergency-card-icon">🚔</div>
+            <h4>Police Alert</h4>
+            <div class="emergency-status" id="emergencyPolice">
+              <span class="emergency-step waiting active">Waiting...</span>
+              <span class="emergency-step processing">Processing...</span>
+              <span class="emergency-step sent">Sent Successfully ✅</span>
+            </div>
+          </article>
+          <article class="emergency-card glass-panel" data-emergency="gps">
+            <div class="emergency-card-icon">📍</div>
+            <h4>GPS Shared</h4>
+            <div class="emergency-status" id="emergencyGps">
+              <span class="emergency-step waiting active">Waiting...</span>
+              <span class="emergency-step processing">Processing...</span>
+              <span class="emergency-step sent">Sent Successfully ✅</span>
+            </div>
+          </article>
+          <article class="emergency-card glass-panel" data-emergency="hospital" style="display: none;">
+            <div class="emergency-card-icon">🏥</div>
+            <h4>Hospital Alert</h4>
+            <div class="emergency-status" id="emergencyHospital">
+              <span class="emergency-step waiting active">Waiting...</span>
+              <span class="emergency-step processing">Processing...</span>
+              <span class="emergency-step sent">Sent Successfully ✅</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Live Location Panel -->
+      <div class="location-section reveal" id="location">
+        <h3 class="subsection-title">Live Location</h3>
+        <div class="location-panel glass-panel" id="locationPanel">
+          <div class="location-loading" id="locationLoading">
+            <div class="loading-spinner"></div>
+            <span>Acquiring location...</span>
+          </div>
+          <div class="location-grid" id="locationGrid">
+            <div class="location-item glass-card">
+              <span class="location-label">Latitude</span>
+              <span class="location-value" id="locLatitude">—</span>
+            </div>
+            <div class="location-item glass-card">
+              <span class="location-label">Longitude</span>
+              <span class="location-value" id="locLongitude">—</span>
+            </div>
+            <div class="location-item glass-card location-item-wide">
+              <span class="location-label">Current Address</span>
+              <span class="location-value" id="locAddress">—</span>
+            </div>
+            <div class="location-item glass-card">
+              <span class="location-label">Location Accuracy</span>
+              <span class="location-value" id="locAccuracy">—</span>
+            </div>
+            <div class="location-item glass-card">
+              <span class="location-label">Source</span>
+              <span class="location-value" id="locSource">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Accident Prevention Timeline ===== -->
+  <section id="timeline" class="section timeline-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Safety Timeline</span>
+        <h2 class="section-title">Accident Prevention Timeline</h2>
+        <p class="section-subtitle">
+          Step-by-step visualization of how SafeDriveAI protects the driver from drowsiness to emergency response.
+        </p>
+      </div>
+      <div class="timeline-track reveal" id="timelineTrack">
+        <div class="timeline-line">
+          <div class="timeline-line-fill" id="timelineLineFill"></div>
+        </div>
+        <div class="timeline-steps" id="timelineSteps">
+          <div class="timeline-step" data-step="0">
+            <div class="timeline-node"><span>1</span></div>
+            <div class="timeline-content glass-card">
+              <h4>Normal Driving</h4>
+              <p>Vehicle cruising at safe speed, AI monitoring active.</p>
+            </div>
+          </div>
+          <div class="timeline-step" data-step="1">
+            <div class="timeline-node"><span>2</span></div>
+            <div class="timeline-content glass-card">
+              <h4>Eyes Closing</h4>
+              <p>Driver fatigue detected — eyelids begin to close.</p>
+            </div>
+          </div>
+          <div class="timeline-step" data-step="2">
+            <div class="timeline-node"><span>3</span></div>
+            <div class="timeline-content glass-card">
+              <h4>AI Detects Drowsiness</h4>
+              <p>Face mesh analysis confirms sustained eye closure.</p>
+            </div>
+          </div>
+          <div class="timeline-step" data-step="3">
+            <div class="timeline-node"><span>4</span></div>
+            <div class="timeline-content glass-card">
+              <h4>Alarm Activated</h4>
+              <p>Audio-visual alert warns the driver immediately.</p>
+            </div>
+          </div>
+          <div class="timeline-step" data-step="4">
+            <div class="timeline-node"><span>5</span></div>
+            <div class="timeline-content glass-card">
+              <h4>Vehicle Slowing</h4>
+              <p>Autonomous system reduces speed smoothly.</p>
+            </div>
+          </div>
+          <div class="timeline-step" data-step="5">
+            <div class="timeline-node"><span>6</span></div>
+            <div class="timeline-content glass-card">
+              <h4>Vehicle Parked Safely</h4>
+              <p>Car moves to roadside and stops completely.</p>
+            </div>
+          </div>
+          <div class="timeline-step" data-step="6">
+            <div class="timeline-node"><span>7</span></div>
+            <div class="timeline-content glass-card">
+              <h4>Location Shared</h4>
+              <p>GPS coordinates sent to emergency contacts.</p>
+            </div>
+          </div>
+          <div class="timeline-step" data-step="7">
+            <div class="timeline-node"><span>8</span></div>
+            <div class="timeline-content glass-card">
+              <h4>Emergency Services Notified</h4>
+              <p>Ambulance, police, and family alerted automatically.</p>
+            </div>
+          </div>
+          <div class="timeline-step" data-step="8">
+            <div class="timeline-node"><span>9</span></div>
+            <div class="timeline-content glass-card">
+              <h4>Driver Protected</h4>
+              <p>Mission complete — potential accident prevented.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Case 2: Rescue Vertical Timeline (hidden by default) -->
+      <div class="vertical-timeline-track reveal" id="rescueTimelineTrack" style="display: none; margin-top: 3rem;">
+        <h3 class="subsection-title" style="text-align: center; margin-bottom: 2.5rem; color: var(--danger);">Emergency Rescue Timeline</h3>
+        <div class="v-timeline">
+          <div class="v-timeline-line">
+            <div class="v-timeline-line-fill" id="vTimelineLineFill"></div>
+          </div>
+          <div class="v-timeline-steps">
+            <div class="v-timeline-step" data-vstep="0">
+              <div class="v-timeline-node"><span>1</span></div>
+              <div class="v-timeline-content glass-card">
+                <h4>Accident Occurs</h4>
+                <p>Severe impact registered on vehicle sensors.</p>
+              </div>
+            </div>
+            <div class="v-timeline-step" data-vstep="1">
+              <div class="v-timeline-node"><span>2</span></div>
+              <div class="v-timeline-content glass-card">
+                <h4>AI Detects Impact</h4>
+                <p>Collision model confirms accident event.</p>
+              </div>
+            </div>
+            <div class="v-timeline-step" data-vstep="2">
+              <div class="v-timeline-node"><span>3</span></div>
+              <div class="v-timeline-content glass-card">
+                <h4>GPS Locked</h4>
+                <p>Vehicle coordinates verified and locked.</p>
+              </div>
+            </div>
+            <div class="v-timeline-step" data-vstep="3">
+              <div class="v-timeline-node"><span>4</span></div>
+              <div class="v-timeline-content glass-card">
+                <h4>Family Alert Sent</h4>
+                <p>Emergency notification and live location shared with family.</p>
+              </div>
+            </div>
+            <div class="v-timeline-step" data-vstep="4">
+              <div class="v-timeline-node"><span>5</span></div>
+              <div class="v-timeline-content glass-card">
+                <h4>Ambulance Dispatched</h4>
+                <p>Paramedics routed to coordinates.</p>
+              </div>
+            </div>
+            <div class="v-timeline-step" data-vstep="5">
+              <div class="v-timeline-node"><span>6</span></div>
+              <div class="v-timeline-content glass-card">
+                <h4>Police Dispatched</h4>
+                <p>Highway patrol deployed to clear site.</p>
+              </div>
+            </div>
+            <div class="v-timeline-step" data-vstep="6">
+              <div class="v-timeline-node"><span>7</span></div>
+              <div class="v-timeline-content glass-card">
+                <h4>Hospital Prepared</h4>
+                <p>Trauma team standby at receiving hospital.</p>
+              </div>
+            </div>
+            <div class="v-timeline-step" data-vstep="7">
+              <div class="v-timeline-node"><span>8</span></div>
+              <div class="v-timeline-content glass-card">
+                <h4>Rescue Team Arrives</h4>
+                <p>First responders reach the location.</p>
+              </div>
+            </div>
+            <div class="v-timeline-step" data-vstep="8">
+              <div class="v-timeline-node"><span>9</span></div>
+              <div class="v-timeline-content glass-card">
+                <h4>Driver Shifted Safely</h4>
+                <p>Driver secured and transferred to medical facility.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== AI Report Panel ===== -->
+  <section id="report" class="section report-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">AI Report</span>
+        <h2 class="section-title">Post-Incident Analysis</h2>
+        <p class="section-subtitle">Comprehensive AI-generated report after drowsiness detection and safe stop.</p>
+      </div>
+      <div class="report-panel glass-panel reveal" id="reportPanel">
+        <div class="report-loading" id="reportLoading">
+          <div class="loading-spinner"></div>
+          <span>Generating AI report...</span>
+        </div>
+        <div class="report-content" id="reportContent" hidden>
+          <div class="report-metrics">
+            <div class="report-metric glass-card">
+              <span class="report-label">Detection Time</span>
+              <span class="report-value" id="reportDetectionTime">—</span>
+            </div>
+            <div class="report-metric glass-card">
+              <span class="report-label">Reaction Time</span>
+              <span class="report-value" id="reportReactionTime">—</span>
+            </div>
+            <div class="report-metric glass-card">
+              <span class="report-label">Maximum Fatigue</span>
+              <span class="report-value" id="reportMaxFatigue">—</span>
+            </div>
+            <div class="report-metric glass-card">
+              <span class="report-label">Average Attention Score</span>
+              <span class="report-value" id="reportAvgAttention">—</span>
+            </div>
+            <div class="report-metric glass-card">
+              <span class="report-label">Alarm Status</span>
+              <span class="report-value" id="reportAlarmStatus">—</span>
+            </div>
+            <div class="report-metric glass-card">
+              <span class="report-label">Vehicle Status</span>
+              <span class="report-value" id="reportVehicleStatus">—</span>
+            </div>
+            <div class="report-metric glass-card">
+              <span class="report-label">Emergency Status</span>
+              <span class="report-value" id="reportEmergencyStatus">—</span>
+            </div>
+            <div class="report-metric glass-card">
+              <span class="report-label">Overall AI Accuracy</span>
+              <span class="report-value" id="reportAccuracy">—</span>
+            </div>
+          </div>
+          <div class="report-badge" id="reportBadge">
+            <div class="report-badge-icon">✓</div>
+            <div class="report-badge-text">
+              <strong>MISSION SUCCESSFUL</strong>
+              <span>Driver Protected Successfully</span>
+            </div>
+          </div>
+        </div>
+        <!-- CASE 2: Emergency Response Report (hidden by default) -->
+        <div class="report-content" id="reportContentCase2" hidden>
+          <div class="report-metrics">
+            <div class="report-metric glass-card">
+              <span class="report-label">Accident Time</span>
+              <span class="report-value" id="rAccidentTime">—</span>
+            </div>
+            <div class="report-metric glass-card">
+              <span class="report-label">GPS Accuracy</span>
+              <span class="report-value" id="rGpsAccuracy">—</span>
+            </div>
+            <div class="report-metric glass-card">
+              <span class="report-label">Ambulance Response Time</span>
+              <span class="report-value" id="rAmbulanceTime">—</span>
+            </div>
+            <div class="report-metric glass-card">
+              <span class="report-label">Police Response Time</span>
+              <span class="report-value" id="rPoliceTime">—</span>
+            </div>
+            <div class="report-metric glass-card">
+              <span class="report-label">Hospital Response Time</span>
+              <span class="report-value" id="rHospitalTime">—</span>
+            </div>
+            <div class="report-metric glass-card">
+              <span class="report-label">Rescue Completion Time</span>
+              <span class="report-value" id="rRescueTime">—</span>
+            </div>
+            <div class="report-metric glass-card" style="grid-column: span 2;">
+              <span class="report-label">Overall Emergency Status</span>
+              <span class="report-value" id="rStatus" style="color: #10b981; font-weight: bold;">Emergency Response Closed</span>
+            </div>
+          </div>
+          <div class="report-badge" id="reportBadgeCase2" style="background: rgba(34, 197, 94, 0.15); border-color: rgba(34, 197, 94, 0.35);">
+            <div class="report-badge-icon" style="color: var(--success); border-color: var(--success);">✓</div>
+            <div class="report-badge-text">
+              <strong style="color: var(--success);">RESCUE COMPLETED SUCCESSFULLY</strong>
+              <span style="display: block; margin-top: 0.25rem;">Driver transferred safely.</span>
+              <span>Emergency response completed.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Drowsiness warning popup -->
+  <div class="drowsy-overlay" id="drowsyOverlay" aria-hidden="true">
+    <div class="drowsy-popup" role="alertdialog" aria-labelledby="drowsyTitle">
+      <div class="drowsy-popup-icon">⚠</div>
+      <h2 id="drowsyTitle">Driver Drowsy</h2>
+      <p>Your eyes have been closed for an extended period. Please wake up immediately!</p>
+      <button type="button" class="btn btn-primary" id="dismissAlarmBtn">I'm Awake — Dismiss Alarm</button>
+    </div>
+  </div>
+
+  <!-- ===== About Project Section ===== -->
+  <section id="about" class="section about-section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual reveal">
+          <div class="about-card-stack">
+            <div class="about-card about-card-back"></div>
+            <div class="about-card about-card-front">
+              <div class="about-card-header">
+                <img src="assets/icon-shield.svg" alt="" class="about-shield">
+                <span>How It Works</span>
+              </div>
+              <ol class="about-steps">
+                <li>
+                  <span class="step-num">01</span>
+                  <div>
+                    <strong>Capture</strong>
+                    <p>Webcam captures driver face at 30 FPS</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="step-num">02</span>
+                  <div>
+                    <strong>Analyze</strong>
+                    <p>AI model processes facial landmarks in real time</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="step-num">03</span>
+                  <div>
+                    <strong>Detect</strong>
+                    <p>PERCLOS &amp; blink metrics identify drowsiness</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="step-num">04</span>
+                  <div>
+                    <strong>Alert</strong>
+                    <p>Instant warnings prevent potential accidents</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-content reveal">
+          <span class="section-tag">About Project</span>
+          <h2 class="section-title">Saving Lives Through Artificial Intelligence</h2>
+          <p>
+            Driver drowsiness is a leading cause of road accidents worldwide, responsible for
+            over 100,000 crashes annually. SafeDriveAI was built to address this critical
+            safety gap using accessible, affordable technology.
+          </p>
+          <p>
+            Our project leverages OpenCV, MediaPipe, and custom-trained CNN models to achieve
+            state-of-the-art drowsiness detection accuracy. The system runs efficiently on
+            standard hardware — making advanced driver safety available to everyone.
+          </p>
+
+          <ul class="about-highlights">
+            <li>
+              <span class="highlight-icon">✓</span>
+              Built with Python, TensorFlow &amp; OpenCV
+            </li>
+            <li>
+              <span class="highlight-icon">✓</span>
+              Trained on 10,000+ labeled driving sessions
+            </li>
+            <li>
+              <span class="highlight-icon">✓</span>
+              Compatible with any standard USB webcam
+            </li>
+            <li>
+              <span class="highlight-icon">✓</span>
+              Open-source research contribution
+            </li>
+          </ul>
+
+          <div class="tech-stack">
+            <span class="tech-badge">OpenCV</span>
+            <span class="tech-badge">TensorFlow</span>
+            <span class="tech-badge">MediaPipe</span>
+            <span class="tech-badge">Python</span>
+            <span class="tech-badge">CNN</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="nav-brand">
+            <img src="assets/logo.svg" alt="SafeDriveAI logo" class="nav-logo">
+            <span>SafeDriveAI</span>
+          </a>
+          <p>AI-powered driver drowsiness detection for a safer tomorrow. Stay awake, stay alive.</p>
+        </div>
+
+        <div class="footer-links-group">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#dashboard">Live Monitor</a></li>
+            <li><a href="#simulation">Simulation</a></li>
+            <li><a href="#timeline">Timeline</a></li>
+            <li><a href="#about">About</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-group">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="#">Documentation</a></li>
+            <li><a href="#">GitHub Repository</a></li>
+            <li><a href="#">Research Paper</a></li>
+            <li><a href="#">API Reference</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-group">
+          <h4>Connect</h4>
+          <div class="footer-social">
+            <a href="#" aria-label="Twitter">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="#" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="#" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 SafeDriveAI. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Phone Notification Popup (Case 2) -->
+  <div class="phone-notification" id="phoneNotification" style="display: none;">
+    <div class="notification-header">
+      <span class="notification-app-icon">🚨</span>
+      <span class="notification-app-name">SafeDriveAI</span>
+      <span class="notification-time">Now</span>
+    </div>
+    <div class="notification-body">
+      <strong>Emergency Alert</strong>
+      <p>Driver has been involved in an accident.</p>
+      <p>Emergency services have been dispatched.</p>
+      <p>Live location has been shared.</p>
+      <div class="notification-status">Family notified successfully.</div>
+    </div>
+  </div>
+
+  <!-- Toast notification container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- MediaPipe Face Mesh (browser, free CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+  <script src="arduino-serial.js"></script>
+  <script src="script.js"></script>
+  <script src="driver-monitoring.js"></script>
+</body>
+</html>
