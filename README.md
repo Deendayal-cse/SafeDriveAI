@@ -27,6 +27,17 @@ The project combines Artificial Intelligence, JavaScript, MediaPipe Face Mesh an
 - 🛡️ **Safety Simulation** – Demonstrates safety-related scenarios.
 
 ---
+## 📸 Project Screenshots
+
+### 🏠 Home Page
+
+![SafeDriveAI Home Page](./SafeDriveAI/assets/homepage.png)
+
+### 🎥 Live Driver Monitoring
+
+![Live Driver Monitoring](./SafeDriveAI/assets/live-monitor.png)
+
+---
 
 ## 🛠️ Technologies Used
 
@@ -163,3 +174,4 @@ https://github.com/Deendayal-cse/SafeDriveAI
 <p align="center">
   **SafeDriveAI – Making Roads Safer Through Technology. 🚗**
 </p>
+
